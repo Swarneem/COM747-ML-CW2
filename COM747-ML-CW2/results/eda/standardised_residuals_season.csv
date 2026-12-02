@@ -1,0 +1,9 @@
+V1,V2,N
+Winter,No action,-2.06815791347353
+Spring,No action,-0.840731233564474
+Summer,No action,0.424697026531813
+Autumn,No action,2.56113712458356
+Winter,Action taken,2.06815791347351
+Spring,Action taken,0.84073123356445
+Summer,Action taken,-0.424697026531775
+Autumn,Action taken,-2.56113712458353

@@ -1,0 +1,27 @@
+V1,V2,N
+Bicycle theft,No action,16.0953527593082
+Burglary,No action,16.2605855395415
+Criminal damage and arson,No action,18.3036636749267
+Drugs,No action,-146.819690303849
+Other crime,No action,-8.62114572423196
+Other theft,No action,47.3921237524263
+Possession of weapons,No action,-42.3046595013298
+Public order,No action,-3.79372160196825
+Robbery,No action,3.92743378577644
+Shoplifting,No action,-63.7425902159375
+Theft from the person,No action,29.5403286326815
+Vehicle crime,No action,40.3168491077222
+Violence and sexual offences,No action,29.088606572896
+Bicycle theft,Action taken,-16.0953527593083
+Burglary,Action taken,-16.2605855395416
+Criminal damage and arson,Action taken,-18.3036636749267
+Drugs,Action taken,146.819690303849
+Other crime,Action taken,8.62114572423195
+Other theft,Action taken,-47.3921237524263
+Possession of weapons,Action taken,42.3046595013298
+Public order,Action taken,3.79372160196823
+Robbery,Action taken,-3.92743378577645
+Shoplifting,Action taken,63.7425902159376
+Theft from the person,Action taken,-29.5403286326816
+Vehicle crime,Action taken,-40.3168491077222
+Violence and sexual offences,Action taken,-29.088606572896

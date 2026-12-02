@@ -1,0 +1,20 @@
+
+# Raw police crime data
+data/raw/
+
+# Large processed datasets
+data/processed/*.rds
+data/processed/*.xlsx
+
+# Temporary files
+.Rhistory
+.RData
+.Ruserdata
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# RStudio project user settings
+.Rproj.user/

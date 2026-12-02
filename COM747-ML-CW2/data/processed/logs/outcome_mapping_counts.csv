@@ -1,0 +1,17 @@
+"last_outcome_category","outcome_group","n"
+"Investigation complete; no suspect identified","no_action",5180314
+"Unable to prosecute suspect","no_action",5069530
+NA,"not_applicable",1759949
+"Court result unavailable","action_taken",825245
+"Status update unavailable","unresolved",809112
+"Under investigation","unresolved",473515
+"Local resolution","action_taken",407349
+"Awaiting court outcome","action_taken",264928
+"Action to be taken by another organisation","no_action",189912
+"Offender given a caution","action_taken",104550
+"Further investigation is not in the public interest","no_action",87788
+"Formal action is not in the public interest","no_action",53048
+"Further action is not in the public interest","no_action",52490
+"Offender given penalty notice","action_taken",10264
+"Suspect charged as part of another case","action_taken",9587
+"Offender given a drugs possession warning","action_taken",936

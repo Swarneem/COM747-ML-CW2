@@ -1,7 +1,9 @@
 
-# Raw police crime data (too large for GitHub; only the licence note is kept)
+# Raw police crime data: only the untouched archive (Git LFS) and the
+# licence note are kept; the unzipped CSV folders stay local
 data/raw/*
 !data/raw/LICENCE_NOTE.txt
+!data/raw/2026-09.zip
 
 # Large processed datasets (the small model tables are kept)
 data/processed/*.rds

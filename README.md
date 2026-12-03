@@ -8,7 +8,7 @@ to recorded police action, from the crime type, location and time of year?
 ## Layout
 
 ```
-data/raw/            untouched data.police.uk download + licence note (not in git)
+data/raw/            untouched data.police.uk download (not in git) + licence note
 data/processed/      cleaned data, model tables, predictions and logs
 R/                   one script per stage
 figures/             plots exported for the paper

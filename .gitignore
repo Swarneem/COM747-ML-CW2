@@ -1,6 +1,7 @@
 
-# Raw police crime data and its licence note (kept locally only)
-data/raw/
+# Raw police crime data (too large for GitHub; only the licence note is kept)
+data/raw/*
+!data/raw/LICENCE_NOTE.txt
 
 # Large processed datasets (the small model tables are kept)
 data/processed/*.rds

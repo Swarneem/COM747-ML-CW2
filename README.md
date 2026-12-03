@@ -24,7 +24,11 @@ minutes/             meeting minutes
 1. Open the folder in RStudio as a project (File > New Project > Existing
    Directory), or run `setwd()` to it. Every script expects the working
    directory to be the project root.
-2. Put the street-level CSV files in `data/raw/<YYYY-MM>/`.
+2. Get the raw data. Download the archive `2026-09.zip` (about 1.7 GB,
+   October 2023 to September 2026) from <https://data.police.uk/data/archive/>
+   and unzip it into `data/raw/`, so the files sit at
+   `data/raw/<YYYY-MM>/<YYYY-MM>-<force>-street.csv`. Leave the files exactly
+   as downloaded; the scripts never change anything in `data/raw/`.
 3. Install the packages once:
 
    ```r
@@ -69,15 +73,6 @@ five minutes each.
   being predicted.
 - Two decision thresholds are reported for each model, both chosen on the
   validation months: one for the best F1 and one for the best accuracy.
-
-## Who wrote what
-
-| Stage | Member | Status |
-| --- | --- | --- |
-| 01 Import and clean | A - Swarneem | done |
-| 02 EDA and statistics | B - Jenisha | done |
-| 03 Features, 04 Models | C - TBC | done |
-| 05 Evaluation and fairness | D - TBC | done |
 
 ## Data
 

@@ -1,39 +1,17 @@
-# =====================================================================
-# COM747 Coursework 2 - Stage 1: Import, clean, handle missing values, encode
-# Project : Which crimes lead to police action? (England, data.police.uk)
-# Author  : [Your name, B-number]  (Member A - data preparation)
-# Updated : [date]
+# Stage 1: import and clean the police data.
 #
-# Input   : data/raw/<YYYY-MM>/<YYYY-MM>-<force>-street.csv
-#           Street-level crime data, data.police.uk, Open Government Licence v3.0
-# Outputs : data/processed/crimes_clean.rds       every clean crime + ASB row
-#           data/processed/monthly_counts.csv     month x force x crime type counts
-#           data/processed/model_data_factors.rds model rows, categorical as factors
-#           data/processed/model_data_onehot.rds  same rows, one-hot encoded
-#           data/processed/logs/*                 cleaning log, missing-value
-#                                                 reports, outcome mapping, session
+# Reads the monthly street-level crime files from data.police.uk, keeps
+# the crimes recorded in England, removes duplicates and impossible rows,
+# deals with missing values and builds the target, action_taken (1 if the
+# crime led to recorded police action, 0 if it did not).
 #
-# Run from the project root:  source("R/01_import_clean.R")
-# All settings live in section 0. Nothing below it should need editing.
-# =====================================================================
-
-# ---- Project directory -----------------------------------------------
-# Your Windows project folder. Keep this folder structure:
-# 2026-09/
-#   R/01_import_clean.R
-#   data/raw/
-#   data/processed/
-#   figures/
-# The original police CSV files must be inside data/raw (in month folders).
-
-PROJECT_DIR <- "C:/Users/Admin/Downloads/2026-09"
-setwd(PROJECT_DIR)
-
-# Confirm that the expected raw-data folder exists before continuing.
-if (!dir.exists("data/raw")) {
-  stop("Could not find data/raw. Create it inside ", PROJECT_DIR,
-       " and place the original police CSV files there.")
-}
+# It writes the cleaned crimes to data/processed/crimes_clean.rds, along
+# with monthly counts, a 250,000-row modelling sample (as factors and
+# one-hot encoded) and a log of every cleaning step in
+# data/processed/logs/.
+#
+# Run it from the project root with source("R/01_import_clean.R").
+# Everything you might want to change is in section 0.
 
 # ---- 0. Settings (edit here only) ------------------------------------
 
@@ -212,13 +190,17 @@ missing_report <- function(df) {
 }
 
 # 2h. Remove exact duplicates, then repeated crime IDs (keep the latest
-#     month). ASB rows have no crime ID, so they are never treated as
-#     duplicates of each other.
+#     month). Only rows with a crime ID are de-duplicated. ASB rows have
+#     no crime ID and their locations are snapped to shared anonymised
+#     points, so two identical ASB rows are two separate incidents, not
+#     one incident recorded twice. They are all kept.
 remove_duplicates <- function(df) {
   n_before <- nrow(df)
-  df <- distinct(df)
+  has_id <- !is.na(df$crime_id)
+  df <- bind_rows(distinct(df[has_id, , drop = FALSE]),
+                  df[!has_id, , drop = FALSE])
   record_step("Exact duplicate rows", n_before, nrow(df),
-              "Identical rows appearing more than once")
+              "Identical rows sharing a crime ID (ASB rows all kept)")
 
   df <- df[order(df$month, decreasing = TRUE), ]
   repeated_id <- !is.na(df$crime_id) & duplicated(df$crime_id)
@@ -292,7 +274,7 @@ build_model_factors <- function(df, target, factor_cols, numeric_cols,
   droplevels(model_df)
 }
 
-# 2n. One-hot encoding (for k-NN, SVM, neural nets, scaled models).
+# 2n. One-hot encoding (for models that need numeric, scaled inputs).
 #     Treatment coding: the first level of each factor is the reference,
 #     which avoids perfect collinearity in logistic regression.
 build_model_onehot <- function(model_df, target, factor_cols, numeric_cols) {
@@ -422,10 +404,3 @@ cat("Model rows (after sampling):",
 cat("Class balance (share of crimes with action taken):\n")
 print(round(prop.table(table(model_factors[[TARGET]])), 3))
 cat("One-hot columns:", ncol(model_onehot) - 1, "\n")
-
-#model_factors <- readRDS(
-  "data/processed/model_data_factors.rds"
-#)
-
-#View(model_factors)
-

@@ -1,10 +1,17 @@
 
-# Raw police crime data
+# Raw police crime data and its licence note (kept locally only)
 data/raw/
 
-# Large processed datasets
+# Large processed datasets (the small model tables are kept)
 data/processed/*.rds
 data/processed/*.xlsx
+!data/processed/model_*.rds
+
+# Saved model objects (rebuilt by R/04_models.R)
+/models/
+
+# Details of the machine a run was made on
+results/models/session_info.txt
 
 # Temporary files
 .Rhistory
@@ -16,5 +23,6 @@ data/processed/*.xlsx
 .DS_Store
 Thumbs.db
 
-# RStudio project user settings
+# RStudio project files (each person makes their own)
+*.Rproj
 .Rproj.user/

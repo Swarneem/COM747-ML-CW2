@@ -24,11 +24,13 @@ minutes/             meeting minutes
 1. Open the folder in RStudio as a project (File > New Project > Existing
    Directory), or run `setwd()` to it. Every script expects the working
    directory to be the project root.
-2. Get the raw data. Download the archive `2026-09.zip` (about 1.7 GB,
-   October 2023 to September 2026) from <https://data.police.uk/data/archive/>
-   and unzip it into `data/raw/`, so the files sit at
-   `data/raw/<YYYY-MM>/<YYYY-MM>-<force>-street.csv`. Leave the files exactly
-   as downloaded; the scripts never change anything in `data/raw/`.
+2. Get the raw data. The shared project zip already has the untouched
+   download at `data/raw/2026-09.zip`. If it is not there, download
+   `2026-09.zip` (about 1.7 GB, October 2023 to September 2026) from
+   <https://data.police.uk/data/archive/>. Unzip it into `data/raw/`, so the
+   files sit at `data/raw/<YYYY-MM>/<YYYY-MM>-<force>-street.csv`. Leave the
+   files exactly as downloaded; the scripts never change anything in
+   `data/raw/`.
 3. Install the packages once:
 
    ```r

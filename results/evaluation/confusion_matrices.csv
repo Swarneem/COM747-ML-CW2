@@ -1,0 +1,13 @@
+model,label,actual,predicted,n,share_of_actual
+logistic,Logistic regression,Action taken,Action taken,3231,0.460125320421532
+logistic,Logistic regression,Action taken,No action,3791,0.539874679578468
+logistic,Logistic regression,No action,Action taken,4334,0.100842291404905
+logistic,Logistic regression,No action,No action,38644,0.899157708595095
+tree,Decision tree,Action taken,Action taken,2825,0.402307035032754
+tree,Decision tree,Action taken,No action,4197,0.597692964967246
+tree,Decision tree,No action,Action taken,2932,0.0682209502536181
+tree,Decision tree,No action,No action,40046,0.931779049746382
+forest,Random forest,Action taken,Action taken,3127,0.44531472514953
+forest,Random forest,Action taken,No action,3895,0.55468527485047
+forest,Random forest,No action,Action taken,3628,0.0844152822374238
+forest,Random forest,No action,No action,39350,0.915584717762576

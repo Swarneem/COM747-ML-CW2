@@ -1,0 +1,4 @@
+split,first_month,last_month,months,eligible_rows,eligible_action_pct,sample_rows,sample_action_pct
+train,2023-10,2024-12,15,5306901,12.57,150000,12.57
+valid,2025-01,2025-06,6,2074186,13.76,50000,13.76
+test,2025-07,2026-06,12,4073104,14.04,50000,14.04

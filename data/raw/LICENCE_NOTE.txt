@@ -1,15 +1,6 @@
-Source    : data.police.uk street-level crime data (archive download)
-            https://data.police.uk/data/archive/2026-09.zip
-File      : 2026-09.zip, 1,732,181,769 bytes, kept exactly as downloaded
-            (stored in the repository with Git LFS)
-Coverage  : October 2023 to September 2026, all police forces
-Downloaded: 2 December 2026
-Licence   : Open Government Licence v3.0
-            https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-Note      : Locations are approximate (anonymised by police.uk).
-            Crime and ASB data are management information and differ
-            from official police recorded crime statistics.
-
-How to use: unzip 2026-09.zip into this folder, so the files sit at
-            data/raw/<YYYY-MM>/<YYYY-MM>-<force>-street.csv, and keep them
-            exactly as downloaded. Only the *-street.csv files are read.
+Source : data.police.uk street-level crime data (archive download)
+Downloaded: [date]
+Licence: Open Government Licence v3.0
+Note   : Locations are approximate (anonymised by police.uk).
+         Crime and ASB data are management information and differ
+         from official police recorded crime statistics.

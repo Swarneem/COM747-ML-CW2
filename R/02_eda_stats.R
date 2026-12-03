@@ -9,10 +9,8 @@
 # and figures 01 to 06 to figures/. If the full cleaned file is not
 # there, it uses the smaller modelling sample from stage 1 instead.
 #
-# Run it from the project root with source("R/02_eda_stats.R").
-# Everything you might want to change is in section 0.
 
-# ---- 0. Settings (edit here only) ------------------------------------
+
 
 PROCESSED_DIR <- "data/processed"
 OUT_DIR       <- "results/eda"
@@ -42,7 +40,6 @@ NEUTRAL_COLOUR <- "#B6C1CA"
 
 
 # ---- 1. Packages -----------------------------------------------------
-# install.packages(c("data.table", "ggplot2", "scales", "maps"))  # run once
 required_packages <- c("data.table", "ggplot2", "scales", "maps")
 not_installed <- required_packages[!vapply(required_packages, requireNamespace,
                                            logical(1), quietly = TRUE)]

@@ -1,50 +1,48 @@
-Full cleaned population, eligible mature outcomes
+Stratified modelling sample, eligible mature outcomes
 Full cleaned records: 15298517
-Analysis rows: 11454191
-          n  action no_action action_percent no_action_percent
-      <int>   <int>     <num>          <num>             <num>
-1: 11454191 1524294   9929897       13.30774          86.69226
-                                               scope
-                                              <char>
-1: Full cleaned population, eligible mature outcomes
-     variable        n   chi_square    df             p   cramers_v
-       <char>    <int>        <num> <int>         <num>       <num>
-1: crime_type 11454191 1492362.5890    12  0.000000e+00 0.360956583
-2:      force 11454191   95578.1795    37  0.000000e+00 0.091347605
-3:     season 11454191     487.2218     3 2.804315e-105 0.006522005
-   min_expected percent_expected_under_5        p_holm  decision
-          <num>                    <num>         <num>    <char>
-1:    16423.748                        0  0.000000e+00 Reject H0
-2:     2639.723                        0  0.000000e+00 Reject H0
-3:   338776.611                        0 2.804315e-105 Reject H0
-R version 4.6.2 (2026-10-29 ucrt)
-Platform: x86_64-w64-mingw32/x64
-Running under: Windows 11 x64 (build 26300)
+Analysis rows: 250000
+        n action no_action action_percent no_action_percent
+    <int>  <int>     <num>          <num>             <num>
+1: 250000  33269    216731        13.3076           86.6924
+                                                   scope
+                                                  <char>
+1: Stratified modelling sample, eligible mature outcomes
+     variable      n   chi_square    df          p   cramers_v min_expected
+       <char>  <int>        <num> <int>      <num>       <num>        <num>
+1: crime_type 250000 32033.281153    12 0.00000000 0.357956875    349.98988
+2:      force 250000  1977.817339    37 0.00000000 0.088945317     55.62577
+3:     season 250000     8.777047     3 0.03240684 0.005925216   7368.95042
+   percent_expected_under_5     p_holm  decision
+                      <num>      <num>    <char>
+1:                        0 0.00000000 Reject H0
+2:                        0 0.00000000 Reject H0
+3:                        0 0.03240684 Reject H0
+R version 4.3.3 (2024-02-29)
+Platform: aarch64-apple-darwin20 (64-bit)
+Running under: macOS 26.5.2
 
 Matrix products: default
-  LAPACK version 3.12.1
+BLAS:   /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.11.0
 
 locale:
-[1] LC_COLLATE=English_United States.utf8 
-[2] LC_CTYPE=English_United States.utf8   
-[3] LC_MONETARY=English_United States.utf8
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.utf8    
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
 
-time zone: America/Chicago
+time zone: Europe/London
 tzcode source: internal
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] ggplot2_4.0.4       data.table_1.18.6.1
+[1] ggplot2_3.5.2     dplyr_1.1.4       data.table_1.17.8
 
 loaded via a namespace (and not attached):
- [1] labeling_0.4.3     RColorBrewer_1.1-3 R6_2.6.1           maps_3.4.4        
- [5] tidyselect_1.2.1   farver_2.1.2       magrittr_2.0.5     gtable_0.3.6      
- [9] glue_1.8.1         tibble_3.3.1       pkgconfig_2.0.3    dplyr_1.2.1       
-[13] generics_0.1.4     lifecycle_1.0.5    cli_3.6.6          S7_1.0.0          
-[17] viridisLite_0.4.3  scales_1.4.0       grid_4.6.2         vctrs_0.7.3       
-[21] withr_3.0.3        compiler_4.6.2     tools_4.6.2        pillar_1.11.1     
-[25] rlang_1.3.0       
+ [1] vctrs_0.6.5        cli_3.6.2          rlang_1.1.6        processx_3.8.4    
+ [5] generics_0.1.3     jsonlite_1.8.8     sess_3.4.0         labeling_0.4.3    
+ [9] glue_1.7.0         ps_1.7.6           scales_1.4.0       fansi_1.0.6       
+[13] grid_4.3.3         tibble_3.2.1       lifecycle_1.0.4    compiler_4.3.3    
+[17] RColorBrewer_1.1-3 Rcpp_1.0.12        pkgconfig_2.0.3    later_1.4.2       
+[21] maps_3.4.3         farver_2.1.2       viridisLite_0.4.2  R6_2.5.1          
+[25] tidyselect_1.2.1   utf8_1.2.4         pillar_1.9.0       parallel_4.3.3    
+[29] magrittr_2.0.3     withr_3.0.0        tools_4.3.3        gtable_0.3.6      
